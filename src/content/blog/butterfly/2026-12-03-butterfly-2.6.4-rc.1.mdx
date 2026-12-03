@@ -1,0 +1,84 @@
+---
+title: Butterfly 2.6.4-rc.1 released
+date: "2026-12-03"
+author: codedoctor
+tags: [butterfly]
+slug: "butterfly/2.6.4-rc.1"
+---
+
+**The second release candidate for Butterfly 2.6.4 is here!**
+
+Following [rc.0](/butterfly/2.6.4-rc.0), this update focuses on performance, text editing, collaboration and several improvements requested by the community.
+
+Highlights:
+
+* ⚡ Performance and autosave improvements
+* 📝 More reliable text editing
+* 📐 Selection and transformation fixes
+* 🤝 Swamp collaboration authentication
+* 🎨 New personalization and input options
+
+## Performance and autosave improvements
+
+Large local folders on Android now display filenames sooner and load thumbnails as you scroll.
+
+Autosaving has also been improved to avoid interrupting active stylus strokes, alongside performance improvements for frequent canvas updates.
+
+## More reliable text editing
+
+> [#1368](https://github.com/LinwoodDev/Butterfly/issues/1368)
+
+Text and Markdown labels now support **autosaving, synchronization, undo and redo while editing**.
+
+Several issues with text formatting, font selection, caret placement and text selection have also been addressed.
+
+## Selection and transformation fixes
+
+> [#1373](https://github.com/LinwoodDev/Butterfly/issues/1373)\
+> [#1369](https://github.com/LinwoodDev/Butterfly/issues/1369)\
+> [#1374](https://github.com/LinwoodDev/Butterfly/issues/1374)\
+> [#1375](https://github.com/LinwoodDev/Butterfly/issues/1375)\
+> [#1381](https://github.com/LinwoodDev/Butterfly/issues/1381)\
+> [#1382](https://github.com/LinwoodDev/Butterfly/issues/1382)
+
+Constrained movement now displays a dashed directional guide, and clicking overlapping elements selects the frontmost one.
+
+Several issues involving flipped elements, proportional resizing and rotated canvases have also been fixed.
+
+## Swamp collaboration authentication
+
+Butterfly now supports authentication for Swamp collaboration, with a guest-first joining flow and secure token storage.
+
+## New personalization and input options
+
+Accidentally rotating the canvas while zooming should now happen less frequently thanks to a configurable **touch rotation deadzone**.
+
+You can also choose between **Comfortaa and Roboto** as the application font in the Personalization settings.
+
+## What's next?
+
+I'll cover the larger changes of the 2.6.4 series in more detail in the stable release announcement.
+
+For now, thanks to everyone testing the nightly builds and reporting issues!
+
+## Full changelog
+
+* Show filenames sooner in large local folders on Android and load thumbnails as you scroll
+* Autosave and sync text and Markdown labels as you type, with undo and redo available during editing
+* Keep stylus strokes responsive while saving and wait until drawing stops before starting delayed autosave
+* Speed up label editing and frequent canvas updates
+* Add Swamp collaboration authentication with guest-first joining and secure token storage
+* Show a dashed guide along the active direction when dragging a selection with constrained movement ([#1373](https://github.com/LinwoodDev/Butterfly/issues/1373))
+* Fix click selection to pick the frontmost overlapping element ([#1369](https://github.com/LinwoodDev/Butterfly/issues/1369))
+* Fix paragraph formatting and first-click Bold, apply fonts to selected text, and list Windows system fonts by family ([#1368](https://github.com/LinwoodDev/Butterfly/issues/1368))
+* Fix caret placement and drag selection in labels, and double-tap to select a word
+* Fix elements flashing after moving them ([#1374](https://github.com/LinwoodDev/Butterfly/issues/1374))
+* Preserve gradient fills and strokes when exporting SVG ([#1380](https://github.com/LinwoodDev/Butterfly/issues/1380))
+* Fix scrolling in the Layers list so bottom layers can be selected ([#1379](https://github.com/LinwoodDev/Butterfly/issues/1379))
+* Fix aspect ratio lock toggling when proportional resizing is enabled ([#1375](https://github.com/LinwoodDev/Butterfly/issues/1375))
+* Fix flipped images and PDF pages jumping when moved ([#1381](https://github.com/LinwoodDev/Butterfly/issues/1381))
+* Keep flipped SVGs and their selection outlines visible and correctly positioned ([#1382](https://github.com/LinwoodDev/Butterfly/issues/1382))
+* Align imported and pasted content with the rotated canvas view
+* Prevent small twists from rotating the canvas during pinch-to-zoom with an adjustable touch rotation deadzone
+* Choose between Comfortaa and Roboto for the app interface in Personalization settings
+* Allow drawing from any edge in Android fullscreen and cancel unfinished pen strokes when the navigation bar appears ([#1353](https://github.com/LinwoodDev/Butterfly/issues/1353))
