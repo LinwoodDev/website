@@ -1,0 +1,83 @@
+---
+title: Butterfly Dreamy Duskywing (2.6.4-rc.2) released
+date: "2026-12-07"
+author: codedoctor
+tags: [butterfly]
+slug: "butterfly/2.6.4-rc.2"
+---
+
+The third release candidate for Butterfly 2.6.4 is here!
+
+This update brings more control over image exports, improvements to the Select tool and another Flutter upgrade that should particularly benefit Linux users.
+
+Highlights:
+
+* 🖼️ Format-specific export options and SVG fixes
+* 📐 Improved selection and property editing
+* 📁 File management and interface improvements
+* 🐧 Rendering, input and platform improvements
+
+## Format-specific export options and SVG fixes
+
+> [#1391](https://github.com/LinwoodDev/Butterfly/issues/1391)\
+> [#1385](https://github.com/LinwoodDev/Butterfly/issues/1385)\
+> [#1389](https://github.com/LinwoodDev/Butterfly/issues/1389)
+
+The export dialog now includes **PNG compression, JPEG quality and WebP encoding options**, giving you more control over image quality and file size.
+
+Images are encoded directly in the selected format, avoiding an intermediate PNG conversion.
+
+SVG exports now preserve label colors, sizes and positioning more accurately, while backgrounds and grids better match the PNG preview.
+
+## Improved selection and property editing
+
+> [#1390](https://github.com/LinwoodDev/Butterfly/issues/1390)
+
+Selection outlines and rotation pivots now better match the geometry of pen strokes, polygons and lines.
+
+Changing a property across multiple selected elements or tools no longer overwrites unrelated properties.
+
+A crash when resizing labels with the Select tool has also been fixed.
+
+## File management and interface improvements
+
+> [#1387](https://github.com/LinwoodDev/Butterfly/issues/1387)\
+> [#1367](https://github.com/LinwoodDev/Butterfly/issues/1367)
+
+Folder names are now displayed in full even when file extensions are hidden. Moving folders to a parent directory also no longer adds an unwanted trailing dot.
+
+Numeric fields, including area dimensions, coordinates and sliders, no longer display unnecessary trailing zeros.
+
+The application font setting introduced in rc.1 now has an icon.
+
+## Rendering, input and platform improvements
+
+> [#1384](https://github.com/LinwoodDev/Butterfly/issues/1384)
+
+Function-key shortcuts such as F12 now continue working after touching the canvas on Android. Rendering issues with texture element paints have also been fixed.
+
+Butterfly has been upgraded to **Flutter 3.50.2**, which should bring improvements to rendering performance and stability on Linux. Feedback from affected Linux users would be particularly useful.
+
+The OneNote parser has also been updated to version 2.1.1.
+
+## What's next?
+
+I'll cover the larger changes across the entire 2.6.4 release cycle in more detail in the stable release announcement.
+
+For now, testing remains important. Thanks to everyone testing the nightly builds, reporting issues and contributing improvements!
+
+## Full changelog
+
+* Add PNG compression, JPEG quality, and WebP encoding options, and encode rendered pixels directly in the selected format ([#1391](https://github.com/LinwoodDev/Butterfly/issues/1391))
+* Preserve label color, size, and positioning when exporting SVG ([#1385](https://github.com/LinwoodDev/Butterfly/issues/1385))
+* Show full folder names when file extensions are hidden
+* Add an icon to the app font setting
+* Remove unnecessary trailing zeros from area dimensions, coordinates, and other numeric fields, including sliders ([#1367](https://github.com/LinwoodDev/Butterfly/issues/1367))
+* Improve selection bounds for pen strokes, polygons, and lines so the outline and rotation pivot better match the drawing
+* Fix a crash when resizing labels with the Select tool
+* Fix moving folders to an ancestor without adding a trailing dot ([#1387](https://github.com/LinwoodDev/Butterfly/issues/1387))
+* Fix function-key shortcuts such as F12 after touching the canvas on Android ([#1384](https://github.com/LinwoodDev/Butterfly/issues/1384))
+* Align SVG export backgrounds and grids with the PNG preview ([#1389](https://github.com/LinwoodDev/Butterfly/issues/1389))
+* Fix property edits on multiple selected objects or tools overwriting unrelated settings ([#1390](https://github.com/LinwoodDev/Butterfly/issues/1390))
+* Fix texture element paints not rendering correctly
+* Upgrade to Flutter 3.50.2 and OneNote parser 2.1.1
