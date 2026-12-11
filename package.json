@@ -27,7 +27,7 @@
     "@vite-pwa/workbox-window": "^8.0.15",
     "magicast": "^0.5.5",
     "rolldown": "^1.4.0",
-    "sass": "^1.108.2",
+    "sass": "^1.109.0",
     "typescript": "^7.0.2"
   }
 }

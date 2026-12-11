@@ -1,0 +1,85 @@
+---
+title: Butterfly Dreamy Duskywing (2.6.4) released
+date: "2026-12-11"
+author: codedoctor
+tags: [butterfly]
+slug: "butterfly/2.6.4"
+---
+
+**Butterfly 2.6.4 is here!** Text and Markdown labels now save and sync as you type. You can fit a PDF to your canvas before placing it, choose how your images are compressed, and edit several objects at once without losing their individual styles.
+
+[Download Butterfly](https://butterfly.linwood.dev/downloads).
+
+## Highlights
+
+<Table>
+<TableItem href="#text-and-markdown">
+    ✍️ Live editing for text and Markdown
+</TableItem>
+<TableItem href="#imports-and-exports">
+    📄 PDF imports, image exports and clipboard
+</TableItem>
+<TableItem href="#stylus-and-selection">
+    ✏️ Stylus shortcuts and more precise selection
+</TableItem>
+<TableItem href="#files-and-saving">
+    💾 Easier file browsing and safer saves
+</TableItem>
+<TableItem href="#collaboration">
+    🤝 Swamp sign-in and guest access
+</TableItem>
+</Table>
+
+## Live editing for text and Markdown \{#text-and-markdown\}
+
+> [#1368](https://github.com/LinwoodDev/Butterfly/issues/1368)
+
+Text and Markdown labels **save and sync while you type**, and undo and redo work without closing the editor. Double-tap to select a word, or select a passage and change its font without changing the rest of the label. The stable build also fixes a memory leak when LaTeX rendering is interrupted.
+
+## PDF imports, image exports and clipboard \{#imports-and-exports\}
+
+> [#1359](https://github.com/LinwoodDev/Butterfly/issues/1359)\
+> [#1391](https://github.com/LinwoodDev/Butterfly/issues/1391)\
+> [#1385](https://github.com/LinwoodDev/Butterfly/issues/1385)\
+> [#1362](https://github.com/LinwoodDev/Butterfly/issues/1362)\
+> [#1361](https://github.com/LinwoodDev/Butterfly/issues/1361)
+
+The redesigned PDF import dialog lets you scale pages from **10% to 1000%** before placing them. That's handy when you want a worksheet to fit an existing grid. The update also fixes crashes when importing, saving or reopening large PDFs on Android.
+
+The batch export dialog now has separate settings for PNG compression and JPEG quality, plus a choice between lossless and lossy WebP. SVG exports preserve gradients and label formatting more faithfully.
+
+Copy and paste works again in browsers, and images, SVGs and PDF pages keep their assets when pasted into another note. The stable build also fixes memory leaks when image import or conversion fails.
+
+## Stylus shortcuts and more precise selection \{#stylus-and-selection\}
+
+> [#1354](https://github.com/LinwoodDev/Butterfly/issues/1354)\
+> [#1307](https://github.com/LinwoodDev/Butterfly/issues/1307)\
+> [#1369](https://github.com/LinwoodDev/Butterfly/issues/1369)\
+> [#1373](https://github.com/LinwoodDev/Butterfly/issues/1373)\
+> [#1390](https://github.com/LinwoodDev/Butterfly/issues/1390)
+
+A brief palm touch no longer interrupts a pen stroke, and delayed autosave waits until you finish drawing. You can assign a tool preset to a shortcut without tying it to a toolbar position. The eraser end of a supported stylus now uses the built-in eraser even if you don't have an eraser in your toolbar.
+
+Clicking overlapping objects now selects the frontmost one. Selection outlines and rotation pivots better match what you've drawn, and a dashed guide shows the direction when you constrain a move. You can also recolor several strokes at once without replacing their individual fills or stroke styles.
+
+## Easier file browsing and safer saves \{#files-and-saving\}
+
+> [#1349](https://github.com/LinwoodDev/Butterfly/issues/1349)\
+> [#1395](https://github.com/LinwoodDev/Butterfly/issues/1395)\
+> [#1396](https://github.com/LinwoodDev/Butterfly/issues/1396)
+
+On Android, large local folders show filenames sooner and load thumbnails as you scroll. Note titles can include characters that aren't allowed in filenames, and the creation dialog previews the filename Butterfly will use. The stable build also fixes blank panels and excessive scrolling in Files when using Thai, Hindi or Odia.
+
+If your computer crashes during a local save, an incomplete write no longer replaces your last completed save. Edits you haven't saved yet can still be lost.
+
+## Swamp sign-in and guest access \{#collaboration\}
+
+You can now sign in to Swamp during a collaboration session. No sign-in is required to join as a guest. If you sign in, Butterfly stores your token securely.
+
+## Notes
+
+If you're updating from 2.6.3, this release brings together everything from [rc.0](/butterfly/2.6.4-rc.0), [rc.1](/butterfly/2.6.4-rc.1) and [rc.2](/butterfly/2.6.4-rc.2), plus the final fixes to saving, Files and memory use.
+
+If you find a bug or have a suggestion, please [let me know on GitHub](https://github.com/LinwoodDev/Butterfly/issues).
+
+Thanks to everyone who tested the release candidates, filed reports and contributed fixes or translations! 💚
