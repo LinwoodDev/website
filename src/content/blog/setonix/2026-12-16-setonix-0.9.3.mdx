@@ -1,0 +1,48 @@
+---
+title: Setonix 0.9.3 released
+date: "2026-12-16"
+author: codedoctor
+tags: [setonix]
+slug: "setonix/0.9.3"
+---
+
+Setonix 0.9.3 is now available.
+
+## Highlights
+
+* 🎲 Fixes for conflicting moves and player roles
+* 🌐 More reliable server discovery and reconnects
+* 💾 Safer saves in the app and on dedicated servers
+* 🖐️ Improved board panning and zooming
+* 📱 Android scripting and web startup fixes
+
+## Multiplayer
+
+When two players try to move the same piece, the server now applies the first move before checking the second. It also clears a player's roles on disconnect so a new player can't inherit them.
+
+**Recent games** now reconnects to the saved server address. The LAN list distinguishes servers running on different ports on the same computer, and the public directory stays available if a mirror fails.
+
+## Saving games
+
+If a second save starts while the first is still in progress, Setonix now queues it to capture the latest changes, including the game script's state. Leaving a game with **Back** or closing the desktop window waits for saving to finish.
+
+Dedicated servers finish pending saves before shutting down and keep the previous save if writing the new file fails.
+
+## Board controls and platform fixes
+
+**Ctrl + scroll** zooms around the pointer. On touchscreens and trackpads, pinch gestures zoom around the center of the gesture.
+
+The Android build now includes the C++ runtime required by Luau. On the web, Setonix continues loading if the scripting system takes longer than five seconds to start.
+
+## Full changelog
+
+* Fix advanced options text alignment in the pause menu
+* Fix Back navigation, game links, and reopening recent multiplayer games
+* Fix board panning, pinch zoom, Ctrl-scroll, and web startup
+* Fix conflicting multiplayer moves and stale player roles after reconnecting
+* Fix desktop window closing while a game is saving
+* Fix Lua plugins failing to load on Android because the shared C++ runtime was missing
+* Fix missing or stale servers in the LAN and public server lists
+* Keep the latest world changes when saves overlap
+* Make dedicated-server saves and shutdown wait for pending writes, and keep the previous save if a write fails
+* Upgrade to flutter 3.50

@@ -10,23 +10,23 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "0.4.10",
-    "@astrojs/mdx": "8.1.6",
+    "@astrojs/markdown-satteri": "0.5.0",
+    "@astrojs/mdx": "8.2.0",
     "@astrojs/rss": "4.0.20",
-    "@astrojs/sitemap": "3.7.7",
+    "@astrojs/sitemap": "3.7.8",
     "@linwooddev/style": "^0.4.3",
     "@phosphor-icons/web": "^2.1.2",
-    "astro": "7.4.14",
+    "astro": "7.5.1",
     "sharp": "^0.35.6"
   },
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.29.0",
   "devDependencies": {
     "@unplugin-pwa/core": "^0.0.13",
     "@vite-pwa/astro": "^2.0.5",
     "@vite-pwa/workbox-swkit": "^8.0.15",
     "@vite-pwa/workbox-window": "^8.0.15",
     "magicast": "^0.5.5",
-    "rolldown": "^1.4.0",
+    "rolldown": "^1.5.0",
     "sass": "^1.109.0",
     "typescript": "^7.0.2"
   }
