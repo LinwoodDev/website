@@ -1,0 +1,103 @@
+---
+title: Butterfly Dreamy Duskywing (2.6.5-rc.0) released
+date: "2026-12-19"
+author: codedoctor
+tags: [butterfly]
+slug: "butterfly/2.6.5-rc.0"
+---
+
+**The first release candidate for Butterfly 2.6.5 is here!**
+
+Have you ever made a drawing smaller to fit it between two lines of text, only to find that the strokes were now too thin? You can now keep the proportions of your drawing and decide separately what happens to the stroke widths.
+
+This update also changes how Butterfly handles large images, makes moving notes to cloud storage safer and gives you a chance to edit error logs before sharing them.
+
+Highlights:
+
+* 📐 More control over resizing
+* 🖼️ Lower memory usage when zooming out
+* 📁 Safer file moves and visible sync progress
+* 🐛 Bug reports from error screens
+
+## More control over resizing
+
+> [#1404](https://github.com/LinwoodDev/Butterfly/pull/1404)\
+> [#1405](https://github.com/LinwoodDev/Butterfly/issues/1405)\
+> [#1400](https://github.com/LinwoodDev/Butterfly/issues/1400)
+
+Open **Proportional resizing** in the Select tool settings and you'll find two switches, **Keep aspect ratio** and **Scale stroke widths**.
+
+To shrink a sketch without thinning the lines, turn on **Keep aspect ratio** and leave **Scale stroke widths** off. If you're resizing a hand-drawn icon and want the outlines to shrink along with it, turn on both.
+
+If you already had proportional resizing enabled on a saved tool, Butterfly keeps that setting for stroke widths.
+
+Moving a selection could also make drawings on other layers disappear from view. Those layers now stay visible throughout the drag. On the web, the dashed guide appears again when you lock movement horizontally or vertically.
+
+Shear angles are now limited to ±89°. Butterfly also applies this limit when displaying older notes, so opening a note with an extreme value should no longer freeze the editor.
+
+## Lower memory usage when zooming out
+
+Imagine a page full of photos. When you zoom out to see the whole page, each photo might only be a few hundred pixels wide on screen.
+
+Butterfly can now load smaller versions of those photos for the canvas and bring back more detail as you zoom in. **Exports still use the full-resolution originals**, even if you export while zoomed out.
+
+Butterfly also chooses an image cache limit for each document based on your device's RAM, ranging from 128 to 512 MiB. You can set your own limit under **Settings → Behaviors → Image cache size**. Butterfly releases cached images when the app moves to the background.
+
+## Safer file moves and visible sync progress
+
+When you move a local note to cloud storage, **Butterfly now waits for the upload to succeed before deleting the local copy**. If the connection drops during the upload, you'll see an error in the Move dialog and still have the original.
+
+You can also follow synchronization directly in the Files toolbar. Once Butterfly knows how many files to process, the ring fills up as it works. Hover over the sync button to see the percentage.
+
+Back on the home screen, newly saved notes and updated thumbnails should now appear straight away. Sorting by creation or modification date in descending order puts the newest files first, and sorting by name from Z to A now includes folders.
+
+Another fix concerns page names. For example, if you name the first page of a note `A`, Butterfly may store it under the internal ID `0.A`. Giving a second page the name `0.A` could overwrite the first one. You can now add, rename and reorder those pages without losing either one.
+
+## Bug reports from error screens
+
+When something goes wrong, the most useful details can be difficult to copy, especially on a phone.
+
+You can now select **Report** directly on an error screen. Butterfly shows you the error message, a stack trace if available and up to three recent warnings or errors from the last five minutes.
+
+You can edit or remove those logs before continuing. Please check for private information first, as Butterfly includes the details in the URL it opens with Linwood and GitHub. Choosing **Open without details** leaves out both the system details and the logs.
+
+If you're writing a report yourself, you can also copy your system information from **Settings → General**.
+
+## A few more fixes
+
+> [#1399](https://github.com/LinwoodDev/Butterfly/issues/1399)
+
+* Opening the navigator keeps the floating toolbars in place. You'll now find **Change document path** in the Butterfly menu.
+* If you enter full screen while editing a note, closing it takes you back to the normal home screen.
+* Changing the data directory now works when the destination already contains files or Butterfly can't remove the old folder.
+* Importing a pack or archive should no longer show an error after a successful import.
+* If you host Butterfly with Docker, you can now open or reload direct links such as `/embed` and `/local/...`.
+
+## What's next?
+
+If you have a note with lots of photos, I'd especially like to hear how it feels to zoom in and out, switch to another app and come back to the note. If you see blurry or missing images, please let me know on [GitHub](https://github.com/LinwoodDev/Butterfly/issues) and include your device and image cache setting.
+
+Thanks to everyone testing the nightly builds, reporting issues and contributing to Butterfly! 💚
+
+## Full changelog
+
+* Show sync progress in the Files toolbar
+* Add separate options to keep the aspect ratio and scale stroke widths when resizing with the Select tool ([#1404](https://github.com/LinwoodDev/Butterfly/pull/1404))
+* Polish the floating editor and keep toolbars in place when the navigator opens
+* Move Change document path from the title bar to the Butterfly menu
+* Copy system information from Settings > General and optionally include it in bug reports
+* Report bugs directly from error screens and review or edit the error message, stack trace, and recent logs before sharing
+* Adjust the image cache size automatically based on device RAM or choose a limit in Settings > Behaviors
+* Release cached images when Butterfly moves to the background
+* Fix other layers disappearing when moving a selection ([#1405](https://github.com/LinwoodDev/Butterfly/issues/1405))
+* Fix changing the data directory when the destination already contains files or the old folder cannot be removed
+* Fix freezes when editing shear or opening documents with invalid shear values ([#1400](https://github.com/LinwoodDev/Butterfly/issues/1400))
+* Fix incorrect error messages when importing packs and archives
+* Fix loading and opening direct links in the self-hosted Docker web app ([#1399](https://github.com/LinwoodDev/Butterfly/issues/1399))
+* Fix missing guides when locking movement with the select tool on the web
+* Fix missing notes and outdated thumbnails when returning to the home screen after saving
+* Fix reversed sorting by creation and modification date
+* Fix folders staying in alphabetical order when sorting names in descending order
+* Keep local files until the upload succeeds when moving them to cloud storage
+* Prevent names like `0.A` from overwriting another page when adding, renaming, or moving pages
+* Fix full screen staying active on the home screen after closing a note

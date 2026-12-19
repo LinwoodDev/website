@@ -16,18 +16,18 @@
     "@astrojs/sitemap": "3.7.8",
     "@linwooddev/style": "^0.4.3",
     "@phosphor-icons/web": "^2.1.2",
-    "astro": "7.5.1",
+    "astro": "7.5.2",
     "sharp": "^0.35.6"
   },
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.30.1",
   "devDependencies": {
     "@unplugin-pwa/core": "^0.0.13",
     "@vite-pwa/astro": "^2.0.5",
     "@vite-pwa/workbox-swkit": "^8.0.15",
     "@vite-pwa/workbox-window": "^8.0.15",
     "magicast": "^0.5.5",
-    "rolldown": "^1.5.0",
-    "sass": "^1.109.0",
-    "typescript": "^7.0.2"
+    "rolldown": "^1.5.1",
+    "sass": "^2.1.0",
+    "typescript": "^7.1.2"
   }
 }
