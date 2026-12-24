@@ -1,0 +1,106 @@
+---
+title: Butterfly Dreamy Duskywing (2.6.5) released
+date: "2026-12-24"
+author: codedoctor
+tags: [butterfly]
+slug: "butterfly/2.6.5"
+---
+
+**Merry Christmas! 🎄** Butterfly 2.6.5 is here with quicker navigation, more control over resizing and safer moves to cloud storage.
+
+Apparently, writing a Butterfly release post on Christmas Eve has become a tradition. This is the fifth year in a row!
+
+Back on Christmas Eve in 2022, I [introduced reusable components in Butterfly 1.6](/butterfly/1-6#components). So if you're still missing a Christmas card or two, here's a little idea. Draw a star, a fir tree and a few snowflakes, then save them together in a Christmas pack. You can decorate each card a little differently and still have time to write a few words by hand.
+
+[Download Butterfly](https://butterfly.linwood.dev/downloads)
+
+## Highlights
+
+<Table>
+<TableItem href="#navigator">
+    ⭐ Back to the canvas in one tap
+</TableItem>
+<TableItem href="#select">
+    📐 Resizing and stroke widths
+</TableItem>
+<TableItem href="#files">
+    📁 Moving and finding your notes
+</TableItem>
+<TableItem href="#images">
+    🖼️ Image previews and memory use
+</TableItem>
+<TableItem href="#reports">
+    🐛 Bug reports from Butterfly
+</TableItem>
+</Table>
+
+## Back to the canvas in one tap \{#navigator\}
+
+> [#1412](https://github.com/LinwoodDev/Butterfly/issues/1412) · [#1415](https://github.com/LinwoodDev/Butterfly/pull/1415)
+
+Tap your star under **Components** in the full-screen navigator and you're back on the canvas, ready to stamp it onto the top of the tree. You no longer have to close the dialog yourself.
+
+The same goes for switching pages or layers and jumping to an area or waypoint. The navigator stays open while you browse folders, toggle layer visibility or select several items. If you use the side panel, it stays open as usual.
+
+In the experimental floating editor, opening the navigator now leaves your toolbars in place. On mobile, switching between settings pages no longer causes their contents to overlap.
+
+## Resizing and stroke widths \{#select\}
+
+> [#1404](https://github.com/LinwoodDev/Butterfly/pull/1404) · [#1405](https://github.com/LinwoodDev/Butterfly/issues/1405) · [#1400](https://github.com/LinwoodDev/Butterfly/issues/1400)
+
+Suppose you want a row of stars in different sizes, all with the same outline thickness. Open **Proportional resizing** in the Select tool settings, turn on **Keep aspect ratio** and leave **Scale stroke widths** off. Turn both on if you want smaller stars to have thinner outlines too.
+
+You can also hold **Shift** to keep the proportions for a single resize. The lock on the selection now only constrains movement. Horizontal and vertical guides are visible again on the web, and drawings on other layers stay visible while you drag.
+
+Setting the shear angle to 90° or −90° could freeze the editor and even prevent you from reopening the note. Butterfly now limits shear to ±89° when drawing and editing elements, leaving the values stored in older notes intact.
+
+## Moving and finding your notes \{#files\}
+
+> [#1419](https://github.com/LinwoodDev/Butterfly/issues/1419)
+
+When you move a note to cloud storage, **Butterfly waits for the upload to succeed before deleting the local copy**. If the upload fails, the Move dialog shows the error and your original stays where it was. You can follow sync progress in the **Files** toolbar.
+
+Ever tapped the wrong note because the list shifted just as you reached for it? The list now reserves space for dates so the rows stay put as thumbnails and dates load.
+
+Newly saved notes and updated thumbnails appear when you return home. Sorting notes by creation or modification date now puts them in the right order, and sorting by name from Z to A works for folders too.
+
+For saved notes, **Change document path** has moved from the title bar to the Butterfly menu. You can also move your data directory into a folder that already contains files, provided their paths don't conflict.
+
+Within a note, a page name like `0.A` could match the internal ID of another page. You can now add, rename and reorder those pages without overwriting one of them.
+
+## Image previews and memory use \{#images\}
+
+When you zoom out to see a whole page of photos, Butterfly can load smaller previews. Zoom in and you'll see more detail. **Exports still use the original images**, even if you export while zoomed out.
+
+Under **Settings → Behaviors → Image cache size**, you can set a limit per open document or leave it on **Automatic**. Butterfly picks a limit between 128 and 512 MiB based on your device's RAM and clears the cache when the app moves to the background.
+
+## Bug reports from Butterfly \{#reports\}
+
+If an import or sync fails, tap **Report** on the error screen. Butterfly can include the error message, a stack trace and up to three warnings or errors from the past five minutes. If there's no error screen, go to **Settings → General → Report a bug**.
+
+Review the system information and remove any private details from the logs before choosing **Include details**. Butterfly sends those details to Linwood and GitHub in the URL. Choose **Open without details** to leave both out. Either way, you can describe what happened and submit the issue on GitHub.
+
+## Other fixes and release notes
+
+Butterfly no longer shows misleading errors when importing packs or archives. If you enter full screen in a note, closing it now restores the home screen to its previous state. The [self-hosted Docker image](https://github.com/LinwoodDev/Butterfly/issues/1399) also fixes startup problems and lets you reload direct links such as `/embed`.
+
+On macOS, Butterfly now quits when you close the last window. This release also includes updated translations for the app and documentation.
+
+## A Christmas thank you 🎁
+
+Thank you to everyone who tested a build, reported a bug, translated Butterfly or contributed code this year. And if you used Butterfly to make someone a Christmas card, feel free to share it with the community!
+
+I hope you get a few quiet days with the people you love, a plate of your favorite Christmas cookies and a little time to draw just for fun.
+
+**Merry Christmas and a happy new year!** 🎄💚
+
+## Full changelog
+
+Changes since 2.6.5-rc.0
+
+* Close full-screen navigator dialog after selecting a page, waypoint, area, or component ([#1412](https://github.com/LinwoodDev/Butterfly/issues/1412))
+* Fix overlapping content when switching between settings pages on mobile
+* Fix notes shifting in list view as thumbnails and dates load ([#1419](https://github.com/LinwoodDev/Butterfly/issues/1419))
+* Update window_manager to 0.7.2
+
+This stable release includes all changes from [Butterfly 2.6.5-rc.0](/butterfly/2.6.5-rc.0).
