@@ -13,14 +13,9 @@ const libraries = await getCollection("libraries");
 ---
 
 <DefaultLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
-  <section class="ls-feature intro" aria-labelledby="intro-title">
-    <div class="ls-feature__copy">
-      <h1 class="title" id="intro-title">{SITE_TITLE}</h1>
-      <p class="subtitle">Simple to use software for everyone</p>
-    </div>
-    <div class="ls-feature__visual">
-      <Image src="/logos/logo.svg" alt="" width="200" height="200" />
-    </div>
+  <section class="long-section">
+    <h1 class="title">{SITE_TITLE}</h1>
+    <p class="subtitle">Simple to use software for everyone</p>
   </section>
   <section class="long-section">
     <h2 class="section-title pb-md">Projects</h2>
@@ -59,29 +54,14 @@ const libraries = await getCollection("libraries");
 </DefaultLayout>
 
 <style>
-  .intro {
-    grid-template-columns: minmax(0, 1fr) clamp(6rem, 18vw, 13rem);
-    margin-block: 1.5rem 0;
-  }
-  .intro .title {
-    margin: 0;
-    line-height: 1.1;
-    letter-spacing: -0.035em;
-  }
-  .intro .subtitle {
-    font-size: clamp(1.25rem, 3vw, 2.25rem);
-    line-height: 1.35;
-    text-wrap: balance;
-  }
-  .intro .ls-feature__visual img {
-    display: block;
-    border: 0;
-    box-shadow: none;
-  }
   @media (max-width: 35rem) {
-    .long-section { padding: 1.5rem 0; }
-    .intro { grid-template-columns: 1fr; text-align: center; gap: 0.5rem; }
-    .intro .ls-feature__visual { order: -1; width: 5rem; justify-self: center; }
-    .intro .title { font-size: clamp(2.15rem, 10vw, 3rem); }
+    .long-section {
+      padding: 1.5rem 0;
+    }
+    .subtitle {
+      font-size: clamp(1.35rem, 6vw, 1.75rem);
+      line-height: 1.35;
+      text-wrap: balance;
+    }
   }
 </style>
