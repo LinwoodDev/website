@@ -9,3 +9,4 @@ minimumReleaseAgeExclude:
   - '@astrojs/telemetry@3.4.1'
   - astro@7.4.2
   - sass@1.106.0
+  - '@linwooddev/style@0.5.0'
