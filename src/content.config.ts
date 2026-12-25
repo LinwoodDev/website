@@ -9,6 +9,7 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string().optional(),
     slug: z.string().optional(),
+    discussion: z.number().int().positive().optional(),
     tags: z.array(z.string()).default([]),
     // Transform string to Date object
     date: z

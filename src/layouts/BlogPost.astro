@@ -154,7 +154,7 @@ const platforms = [
     <hr class="v-divider" />
     <slot />
   </article>
-  <Comments />
+  <Comments discussion={Astro.props.discussion} />
 </DefaultLayout>
 <script>
   document.addEventListener("astro:page-load", () => {

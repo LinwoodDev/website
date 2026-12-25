@@ -10,7 +10,10 @@ Stand 25. Dezember 2026
 Diese Hinweise gelten für linwood.dev mit Blog und RSS-Feed, die im
 [Impressum](/imprint) genannten Projektwebsites und Dokumentationen
 sowie für meinen Umgang mit Beiträgen und Nachrichten in den Linwood-Communitys.
-Für die Nutzung der Apps selbst gelten die jeweiligen Hinweise der Projekte.
+Die Angaben zu den nginx-Protokollen und zur Serverstatistik gelten auch für
+die von mir auf demselben Server betriebenen Web-Apps, Schnittstellen und
+weiteren Dienste unter linwood.dev und setonix.world. Für die Verarbeitung
+innerhalb der Apps gelten die jeweiligen Hinweise der Projekte.
 
 ## Wer ist verantwortlich?
 
@@ -26,12 +29,44 @@ STRATO stellt die Serverinfrastruktur als Auftragsverarbeiter bereit.
 Um die angeforderte Seite auszuliefern, verarbeitet der Webserver Ihre IP-Adresse
 und die Anfrage Ihres Browsers. Ohne diese Angaben ist der Abruf technisch nicht möglich.
 
-Die Zugriffs- und Fehlerprotokolle von nginx können neben der IP-Adresse
-Datum und Uhrzeit, die angeforderte Adresse einschließlich URL-Parametern,
-HTTP-Methode, Statuscode, übertragene Datenmenge, Fehlermeldungen, Browserkennung
-und die verweisende Seite enthalten. Ich nutze die Protokolle, um Störungen zu
-finden, Angriffe zu erkennen und den Betrieb zu sichern. Das sind meine
-berechtigten Interessen nach Art. 6 Abs. 1 Buchst. f DSGVO.
+Im Zugriffsprotokoll von nginx stehen IP-Adresse, Datum, Uhrzeit, HTTP-Methode,
+Pfad, Protokollversion, Statuscode, übertragene Datenmenge und Browserfamilie.
+Beim Protokollieren lasse ich URL-Parameter und die verweisende Adresse weg.
+Fehlerprotokolle können zur Diagnose weitere Angaben wie die vollständige
+Anfrage und die verweisende Seite enthalten. Ich nutze die Protokolle, um
+Störungen zu finden, Angriffe zu erkennen und den Betrieb zu sichern.
+Das sind meine berechtigten Interessen nach Art. 6 Abs. 1 Buchst. f DSGVO.
+
+## Wie werte ich die Nutzung aus?
+
+Um zu sehen, welche Inhalte gefragt sind und wo technische Probleme auftreten,
+erstelle ich eine Statistik auf meinem Server. Aus der IP-Adresse schätzt
+der Server mit einer lokalen Datenbank das Land. Aus den Angaben des Browsers
+leitet er Browserfamilie, Betriebssystem, Geräteklasse und eine grobe
+Herkunftsgruppe wie Suchmaschine oder interner Link ab. Anhand der
+Browserkennung versucht er auch, automatisierte Abrufe zu erkennen
+und beispielsweise Suchmaschinen und Linkvorschauen zu unterscheiden.
+
+Das separate Statistikprotokoll enthält diese Kategorien, die Stunde des
+Abrufs, die Website, bei öffentlichen Projektseiten den Seitenpfad sowie
+Anfrageart, HTTP-Methode, Protokollversion, Statuscode, Datenmenge und
+Dauer. Bei erkannten Downloads wird auch das Dateiformat erfasst.
+Für Web-Apps, Schnittstellen und interne Dienste enthält die Statistik
+keine Seitenpfade. IP-Adressen, URL-Parameter, vollständige Browserkennungen
+und verweisende Adressen speichere ich dort nicht. Die Auswertung nutzt
+keine Analyse-Cookies oder Besucherkennungen.
+Ich zähle Abrufe und erstelle keine individuellen Nutzungsverläufe.
+Rechtsgrundlage ist mein berechtigtes Interesse, die Inhalte und die
+Zuverlässigkeit der Websites zu verbessern (Art. 6 Abs. 1 Buchst. f DSGVO).
+
+Der private Bericht zeigt Details für die letzten 14 Kalendertage. Um die
+Entwicklung über mehrere Wochen zu vergleichen, speichere ich für bis zu
+90 Kalendertage Tageswerte je Website, Projekt und Anfrageart. Diese
+enthalten nur die Anzahl der Abrufe und Fehler, die übertragene Datenmenge
+und die Gesamtdauer. Bei der täglichen Aktualisierung ersetze ich den
+Bericht auf dem Server und entferne ältere Tageswerte.
+
+## Wie lange bleiben die Protokolle erhalten?
 
 Der Server prüft täglich, welche Protokolle er archiviert. Pro Protokoll bleiben
 neben der laufenden Datei bis zu 14 ältere Dateien erhalten. Bei täglicher
@@ -39,6 +74,8 @@ Nutzung entspricht das rund zwei Wochen. Bleibt eine Datei leer, entfällt
 die Archivierung an diesem Tag, sodass ältere Dateien länger erhalten bleiben
 können. Bei einem konkreten Sicherheitsvorfall benötige ich einzelne Einträge
 gegebenenfalls bis zur Klärung und zur Durchsetzung oder Abwehr von Ansprüchen.
+
+## Namensauflösung
 
 Für die Namensauflösung von linwood.dev nutze ich die Nameserver von
 [Cloudflare, Inc.](https://www.cloudflare.com/privacypolicy/) (USA).
@@ -92,7 +129,7 @@ bleibt rechtmäßig.
 
 Wenn Sie selbst kommentieren oder reagieren möchten, müssen Sie sich bei GitHub
 anmelden und giscus dazu berechtigen. Bei der Rückkehr zur Seite enthält
-die URL eine Sitzungskennung. Diese kann im Serverprotokoll erscheinen.
+die URL eine Sitzungskennung. Im Fehlerfall kann diese im Fehlerprotokoll erscheinen.
 Die Seite entfernt die Kennung aus der Adresszeile und hält sie bis zum
 Widerruf oder Verlassen des Artikels im Arbeitsspeicher. Erst wenn Sie die
 Kommentare wieder laden, erhält giscus die Kennung. Ihr Profilname, Ihre Beiträge und

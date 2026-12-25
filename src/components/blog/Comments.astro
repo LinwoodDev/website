@@ -1,3 +1,12 @@
+---
+interface Props {
+  discussion?: number;
+}
+
+// Keep the full release version and match existing giscus titles ending in "/".
+const term = Astro.url.pathname.replace(/^\/+|\/+$/g, "") + "/";
+---
+
 <section aria-labelledby="comments-title" id="comments">
   <h2 id="comments-title"><i class="ph-bold ph-chat-circle-text" aria-hidden="true"></i> Comments</h2>
   <div id="comment-controls" hidden>
@@ -11,7 +20,7 @@
       Agree and load comments
     </button>
   </div>
-  <div id="discussion"></div>
+  <div id="discussion" data-term={term} data-number={Astro.props.discussion}></div>
   <noscript><a href="https://github.com/LinwoodDev/website/discussions">GitHub Discussions</a></noscript>
 </section>
 
@@ -29,7 +38,9 @@
       url.searchParams.delete("giscus");
       history.replaceState(history.state, "", url);
     }
-    const article = url.origin + url.pathname;
+    const { term, number } = discussion.dataset;
+    if (!term) return;
+    const article = url.origin + "/" + term;
     const widget = new URL("https://giscus.app/en/widget");
     widget.search = new URLSearchParams({
       origin: article + "#comments",
@@ -38,8 +49,7 @@
       repoId: "MDEwOlJlcG9zaXRvcnkyODU3NjEwMzg=",
       category: "General",
       categoryId: "DIC_kwDOEQheDs4CVKEK",
-      term: url.pathname.slice(1).replace(/\.\w+$/, ""),
-      strict: "1",
+      ...(number ? { number } : { term, strict: "1" }),
       reactionsEnabled: "1",
       emitMetadata: "0",
       inputPosition: "top",
