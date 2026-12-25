@@ -129,9 +129,38 @@ const projectStatus = {
     pointer-events: none;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 66rem) {
+    .project-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 35rem) {
+    .long-section {
+      padding: 1.5rem 0;
+    }
+    .subtitle {
+      font-size: clamp(1.35rem, 6vw, 1.75rem);
+      line-height: 1.35;
+      text-wrap: balance;
+    }
+    .project-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
     .project-card {
-      min-height: 10rem;
+      min-height: 8.5rem;
+      padding: 1.15rem 0.5rem 0.75rem;
+    }
+    .project-card :global(img) {
+      width: 4.75rem;
+    }
+    .project-status {
+      top: 0.6rem;
+      right: 0.4rem;
+      width: 1.35rem;
+      height: 1.35rem;
+      font-size: 0.8rem;
     }
   }
 </style>

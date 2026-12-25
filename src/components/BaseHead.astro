@@ -5,6 +5,8 @@ import { pwaInfo } from "virtual:pwa-info";
 
 export interface Props {
   title: string;
+  lang?: "en" | "de";
+  noindex?: boolean;
   description: string;
   image?: string;
   type?: "website" | "article";
@@ -40,7 +42,7 @@ const imageURL = image ? new URL(image, Astro.site) : undefined;
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
-<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="robots" content={Astro.props.noindex ? "noindex, nosnippet" : "index, follow, max-image-preview:large"} />
 <meta name="theme-color" content="#35ef7b" />
 <link rel="alternate" type="application/rss+xml" title="Linwood Blog" href="/rss.xml" />
 
@@ -48,7 +50,7 @@ const imageURL = image ? new URL(image, Astro.site) : undefined;
 <meta property="og:type" content={type} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:site_name" content="Linwood" />
-<meta property="og:locale" content="en_US" />
+<meta property="og:locale" content={Astro.props.lang === "de" ? "de_DE" : "en_US"} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 {imageURL && <meta property="og:image" content={imageURL} />}

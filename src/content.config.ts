@@ -42,7 +42,7 @@ const authors = defineCollection({
   loader: glob({ base: "./src/content/authors", pattern: "**/*.json" }),
   schema: z.object({
     name: z.string(),
-    avatar: z.url(),
+    avatar: z.string().startsWith("/"),
     url: z.url(),
   }),
 });

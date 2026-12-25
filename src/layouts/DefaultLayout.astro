@@ -6,6 +6,8 @@ import Footer from "@components/Footer.astro";
 
 export interface Props {
   title: string;
+  lang?: "en" | "de";
+  noindex?: boolean;
   description?: string;
   image?: string;
   type?: "website" | "article";
@@ -22,11 +24,13 @@ const { title, description, image, type, publishedTime, modifiedTime, author } =
 const frontmatterTitle = Astro.props.frontmatter?.title;
 ---
 
-<html lang="en">
+<html lang={Astro.props.lang ?? "en"}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <BaseHead
+      lang={Astro.props.lang}
+      noindex={Astro.props.noindex}
       title={title ?? frontmatterTitle}
       description={description ?? ""}
       image={image}
@@ -43,7 +47,7 @@ const frontmatterTitle = Astro.props.frontmatter?.title;
       <main>
         <slot />
       </main>
-      <Footer />
+      <Footer lang={Astro.props.lang} />
     </div>
   </body>
 </html>

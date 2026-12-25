@@ -35,7 +35,6 @@ export default defineConfig({
   image: {
     responsiveStyles: true,
     layout: "constrained",
-    domains: ["avatars1.githubusercontent.com"],
   },
   markdown: {
     processor: satteri({
@@ -44,8 +43,12 @@ export default defineConfig({
   },
   integrations: [
     mdx(),
-    sitemap(),
+    sitemap({
+      filter: (url) => !/^\/(imprint|privacypolicy)\/?$/.test(new URL(url).pathname),
+    }),
     AstroPWAIntegration({
+      filename: "offline.js",
+      injectRegister: false,
       maximumFileSizeToCacheInBytes: 3000000,
       // PNG icons are already included by generateSW.globPatterns.
       includeManifestIcons: false,
@@ -54,8 +57,10 @@ export default defineConfig({
         clientsClaim: true,
         navigateFallback: "/404",
         ignoreURLParametersMatching: [/./],
+        globIgnores: ["og/**", "sw.js"],
         globPatterns: [
-          "**/*.{html,js,css,png,svg,json,ttf,pf_fragment,pf_index,pf_meta,pagefind,wasm}",
+          "**/*.{html,js,css,png,jpg,webp,svg,json,woff2,pf_fragment,pf_index,pf_meta,pagefind,wasm}",
+          "fonts/Inter/Inter_18pt-{Regular,Bold,Light,Medium,SemiBold}.ttf",
         ],
       },
       experimental: {

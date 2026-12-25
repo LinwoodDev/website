@@ -1,0 +1,129 @@
+<section aria-labelledby="comments-title" id="comments">
+  <h2 id="comments-title"><i class="ph-bold ph-chat-circle-text" aria-hidden="true"></i> Comments</h2>
+  <div id="comment-controls" hidden>
+    <p>
+      Loading comments shares your IP address, browser details and this page’s URL
+      with giscus and GitHub. They may process data in the US. You can withdraw
+      consent here at any time. Posts stay public.{" "}
+      <a href="/privacypolicy#kommentare-im-blog" hreflang="de">Privacy details (DE)</a>
+    </p>
+    <button type="button" class="btn secondary" aria-expanded="false" aria-controls="discussion">
+      Agree and load comments
+    </button>
+  </div>
+  <div id="discussion"></div>
+  <noscript><a href="https://github.com/LinwoodDev/website/discussions">GitHub Discussions</a></noscript>
+</section>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const controls = document.getElementById("comment-controls");
+    const button = controls?.querySelector("button");
+    const discussion = document.getElementById("discussion");
+    if (!controls || !button || !discussion) return;
+
+    // Keep the OAuth return value in this page only, out of shared URLs and storage.
+    const url = new URL(location.href);
+    let session = url.searchParams.get("giscus");
+    if (session) {
+      url.searchParams.delete("giscus");
+      history.replaceState(history.state, "", url);
+    }
+    const article = url.origin + url.pathname;
+    const widget = new URL("https://giscus.app/en/widget");
+    widget.search = new URLSearchParams({
+      origin: article + "#comments",
+      backLink: article,
+      repo: "LinwoodDev/website",
+      repoId: "MDEwOlJlcG9zaXRvcnkyODU3NjEwMzg=",
+      category: "General",
+      categoryId: "DIC_kwDOEQheDs4CVKEK",
+      term: url.pathname.slice(1).replace(/\.\w+$/, ""),
+      strict: "1",
+      reactionsEnabled: "1",
+      emitMetadata: "0",
+      inputPosition: "top",
+      theme: "transparent_dark",
+    }).toString();
+
+    // Load only the widget, so removing the frame also stops all third-party code.
+    const frame = document.createElement("iframe");
+    frame.title = "GitHub discussion";
+    frame.referrerPolicy = "no-referrer";
+    const closeComments = () => {
+      frame.remove();
+      frame.removeAttribute("src");
+      session = null;
+      widget.searchParams.delete("session");
+      button.setAttribute("aria-expanded", "false");
+      button.textContent = "Agree and load comments";
+      window.removeEventListener("message", onMessage);
+    };
+    function onMessage(event: MessageEvent) {
+      if (event.origin !== widget.origin || event.source !== frame.contentWindow) return;
+      const data = event.data?.giscus;
+      if (Number.isFinite(data?.resizeHeight)) frame.style.height = `${data.resizeHeight}px`;
+      if (data?.signOut || (session && data?.error)) {
+        session = null;
+        widget.searchParams.delete("session");
+        frame.src = widget.href;
+      }
+    }
+    controls.hidden = false;
+    button.onclick = () => {
+      if (frame.isConnected) return closeComments();
+      if (session) widget.searchParams.set("session", session);
+      window.addEventListener("message", onMessage);
+      frame.src = widget.href;
+      discussion.append(frame);
+      button.setAttribute("aria-expanded", "true");
+      button.textContent = "Withdraw consent";
+    };
+    const cleanup = () => {
+      closeComments();
+      document.removeEventListener("astro:before-swap", cleanup);
+      window.removeEventListener("pagehide", cleanup);
+    };
+    document.addEventListener("astro:before-swap", cleanup);
+    window.addEventListener("pagehide", cleanup);
+  });
+</script>
+
+<style>
+  #comments {
+    border-top: 1px solid var(--ls-elevation);
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+  }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.35rem;
+    margin: 0;
+  }
+  i { color: var(--ls-primary); }
+  #comment-controls:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin-top: 0.75rem;
+  }
+  p {
+    flex: 1 1 32rem;
+    max-width: 80ch;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+  button { font-size: 0.9rem; }
+  p a { white-space: nowrap; }
+  #discussion :global(iframe) {
+    display: block;
+    margin-top: 1rem;
+    width: 100%;
+    min-height: 12rem;
+    border: 0;
+  }
+</style>

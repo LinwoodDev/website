@@ -6,6 +6,7 @@ import Link from "@components/Link.astro";
 import DefaultLayout from "./DefaultLayout.astro";
 import ProjectHero from "@components/ProjectHero.astro";
 import Author from "@components/Author.astro";
+import Comments from "@components/blog/Comments.astro";
 import { getEntry } from "astro:content";
 import { OG_TEMPLATE_HASH } from "../og";
 import { getPostAuthorIds } from "../blog";
@@ -118,7 +119,7 @@ const platforms = [
     <div class="row wrap gap-md">
       {getPostAuthorIds(author).map((id) => <Author author={id} />)}
     </div>
-    <div class="row wrap gap-xs mv-xs">
+    <div class="share row wrap gap-xs mv-xs">
       <button class="btn secondary icon-btn p-xs" id="mastodon-btn">
         <span
           class="ph-bold ph-mastodon-logo"
@@ -153,86 +154,87 @@ const platforms = [
     <hr class="v-divider" />
     <slot />
   </article>
-  <script
-    is:inline
-    src="https://giscus.app/client.js"
-    data-repo="LinwoodDev/website"
-    data-repo-id="MDEwOlJlcG9zaXRvcnkyODU3NjEwMzg="
-    data-category="General"
-    data-category-id="DIC_kwDOEQheDs4CVKEK"
-    data-mapping="pathname"
-    data-strict="1"
-    data-reactions-enabled="1"
-    data-emit-metadata="0"
-    data-input-position="top"
-    data-theme="transparent_dark"
-    data-lang="en"
-    data-loading="lazy"
-    crossorigin="anonymous"
-    async></script>
+  <Comments />
 </DefaultLayout>
 <script>
-  const element = document.getElementById("link-btn");
-  const mastodonInput = document.getElementById(
-    "mastodon-input"
-  ) as HTMLInputElement;
-  const mastodonDialog = document.getElementById(
-    "mastodon-dialog"
-  ) as HTMLDialogElement;
-  element?.addEventListener("click", () => {
-    navigator.clipboard.writeText(element.dataset.url ?? window.location.href);
-    const icon = element.querySelector("span");
-    if (icon) {
-      icon.classList.remove("ph-link");
-      icon.classList.add("ph-check");
-      setTimeout(() => {
-        icon.classList.remove("ph-check");
-        icon.classList.add("ph-link");
-      }, 1000);
-    }
-  });
-  document.getElementById("mastodon-btn")?.addEventListener("click", () => {
-    mastodonDialog.showModal();
-    mastodonInput.value = "";
-  });
+  document.addEventListener("astro:page-load", () => {
+    const mastodonDialog = document.querySelector<HTMLDialogElement>("#mastodon-dialog");
+    if (!mastodonDialog) return;
+    const element = document.getElementById("link-btn");
+    const mastodonInput = document.getElementById(
+      "mastodon-input"
+    ) as HTMLInputElement;
+    element?.addEventListener("click", () => {
+      navigator.clipboard.writeText(element.dataset.url ?? window.location.href);
+      const icon = element.querySelector("span");
+      if (icon) {
+        icon.classList.remove("ph-link");
+        icon.classList.add("ph-check");
+        setTimeout(() => {
+          icon.classList.remove("ph-check");
+          icon.classList.add("ph-link");
+        }, 1000);
+      }
+    });
+    document.getElementById("mastodon-btn")?.addEventListener("click", () => {
+      mastodonDialog.showModal();
+      mastodonInput.value = "";
+    });
 
-  function submitMastodon() {
-    const input = mastodonInput.value;
-    if (!input) return;
-    const { encodedText, encodedUrl } = mastodonInput.dataset;
-    const link = `https://${input}/share?text=${encodedText}&url=${encodedUrl}`;
-    window.open(link, "_blank");
-  }
-  mastodonInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      submitMastodon();
-    } else if (e.key === "Escape") {
-      mastodonDialog.close();
-    }
+    const submitMastodon = () => {
+      const input = mastodonInput.value;
+      if (!input) return;
+      const { encodedText, encodedUrl } = mastodonInput.dataset;
+      const link = `https://${input}/share?text=${encodedText}&url=${encodedUrl}`;
+      window.open(link, "_blank");
+    };
+    mastodonInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        submitMastodon();
+      } else if (e.key === "Escape") {
+        mastodonDialog.close();
+      }
+    });
+    mastodonDialog.addEventListener("close", () => {
+      mastodonInput.value = "";
+    });
+    mastodonDialog.addEventListener("click", (e) => {
+      const rect = (e.target as HTMLElement).getBoundingClientRect();
+      if (
+        (e.target === mastodonDialog && e.clientX < rect.left) ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom
+      ) {
+        mastodonDialog.close();
+      }
+    });
+    document
+      .getElementById("mastodon-submit")
+      ?.addEventListener("click", submitMastodon);
   });
-  mastodonDialog.addEventListener("close", () => {
-    mastodonInput.value = "";
-  });
-  mastodonDialog.addEventListener("click", (e) => {
-    const rect = (e.target as HTMLElement).getBoundingClientRect();
-    if (
-      (e.target === mastodonDialog && e.clientX < rect.left) ||
-      e.clientX > rect.right ||
-      e.clientY < rect.top ||
-      e.clientY > rect.bottom
-    ) {
-      mastodonDialog.close();
-    }
-  });
-  document
-    .getElementById("mastodon-submit")
-    ?.addEventListener("click", submitMastodon);
 </script>
 <style lang="scss">
   @use "@linwooddev/style/scss/main";
+  @media (max-width: 35rem) {
+    article > h1 {
+      font-size: clamp(1.65rem, 7.5vw, 2.25rem);
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+  }
   .icon-btn {
     width: 2.5rem;
     height: 2.5rem;
+  }
+  @media (max-width: 22rem) {
+    .share {
+      gap: 0.25rem;
+    }
+    .share :global(.icon-btn) {
+      width: calc((100% - 1.5rem) / 7);
+      padding-inline: 0;
+    }
   }
   .dialog {
     background-color: main.$color-background;

@@ -15,3 +15,24 @@ import logo from "../../public/logos/logo.png";
     <Link variant="secondary" href="/blog">Blog</Link>
   </nav>
 </header>
+
+<style>
+  @media (max-width: 30rem) {
+    .navbar {
+      padding-inline: 0;
+      margin-bottom: 0.5rem;
+    }
+    .navbar-title {
+      min-width: 0;
+      gap: 0.5rem;
+      font-size: 1.25rem;
+    }
+    .navbar-items {
+      gap: 0.4rem;
+    }
+    .navbar-items :global(a) {
+      margin: 0;
+      padding-inline: 0.75rem;
+    }
+  }
+</style>

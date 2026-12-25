@@ -1,0 +1,52 @@
+---
+// Deter plain-text harvesting while keeping the address readable without JS.
+// Only numeric character references are emitted, including in the link targets.
+const encode = (...parts: string[]) =>
+  [...parts.join("")].map((char) => `&#${char.codePointAt(0)};`).join("");
+
+const email = encode("contact", "@", "linwood", ".dev");
+const phone = ["+49", "2133", "533911"];
+---
+
+<address data-nosnippet>
+  <div>
+    <strong set:html={encode("Jan-Andrej ", "Diehl")} /><br />
+    <Fragment set:html={encode("Griens", "kamp 51")} /><br />
+    <Fragment set:html={encode("41539 ", "Dormagen")} /><br />
+    Deutschland
+  </div>
+  <div>
+    <span>
+      <i class="ph-bold ph-envelope-simple" aria-label="E-Mail" role="img"></i>
+      <Fragment set:html={`<a href="mailto:${email}">${email}</a>`} />
+    </span>
+    <span>
+      <i class="ph-bold ph-phone" aria-label="Telefon" role="img"></i>
+      <Fragment set:html={`<a href="tel:${encode(...phone)}">${encode(phone.join(" "))}</a>`} />
+    </span>
+  </div>
+</address>
+
+<style>
+  address {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin-block: 1.25rem;
+    padding: 1rem clamp(0.75rem, 3vw, 1.5rem);
+    border-left: 3px solid var(--ls-primary);
+    border-radius: 0.25rem;
+    background: color-mix(in srgb, var(--ls-elevation) 55%, transparent);
+    font-style: normal;
+    hyphens: none;
+  }
+  span {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-block: 0.3rem;
+    font-size: 0.95rem;
+  }
+</style>

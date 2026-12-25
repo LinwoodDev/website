@@ -1,28 +1,94 @@
 ---
-import Link from "./Link.astro";
-
-const today = new Date();
+const german = Astro.props.lang === "de";
+const socials = [
+  ["Bluesky", "butterfly", "https://bsky.app/profile/linwood.dev"],
+  ["Mastodon", "mastodon-logo", "https://floss.social/@Linwood"],
+  ["Matrix", "matrix-logo", "https://linwood.dev/matrix"],
+  ["Discord", "discord-logo", "https://linwood.dev/discord"],
+  ["GitHub", "github-logo", "https://github.com/LinwoodDev"],
+];
 ---
 
 <footer>
-	<div>
-		<div class="row gap-xs justify-center p-xs wrap">
-			<Link href="https://bsky.app/profile/linwood.dev" rel="me" target="_blank">Bluesky</Link>
-			<Link href="https://floss.social/@Linwood" rel="me" target="_blank">Mastodon</Link>
-			<Link href="https://linwood.dev/matrix" rel="me" target="_blank">Matrix</Link>
-			<Link href="https://linwood.dev/discord" rel="me" target="_blank">Discord</Link>
-			<Link href="https://github.com/LinwoodDev" rel="me" target="_blank">GitHub</Link>
-		</div>
-		<div class="row gap-xs justify-center p-xs wrap">
-			<Link href="/imprint">Impressum</Link>
-			<Link href="/privacypolicy">Datenschutzerklärung</Link>
-		</div>
-	</div>
-	&copy; {today.getFullYear()} Linwood.
+  <div class="socials">
+    {socials.map(([name, icon, href]) => (
+      <a href={href} rel="me" target="_blank" aria-label={name} title={name}>
+        <i class={`ph-bold ph-${icon}`} aria-hidden="true"></i>
+        <span>{name}</span>
+      </a>
+    ))}
+  </div>
+  <div class="links">
+    <a href="/imprint" lang="de">Impressum</a>
+    <a href="/privacypolicy" lang="de">Datenschutzerklärung</a>
+  </div>
+  <div class="info">
+    <span>&copy; {new Date().getFullYear()} Linwood</span>
+    <div id="offline" hidden>
+      <button type="button" disabled>
+        <i class="ph-bold ph-download-simple" aria-hidden="true"></i>
+        <span>{german ? "Offline speichern" : "Save offline"}</span>
+      </button>
+      <p role="status"></p>
+    </div>
+  </div>
 </footer>
+
 <style>
-	footer {
-		padding: 25px;
-		text-align: center;
-	}
+  footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 1.25rem 0 1.75rem;
+    margin-top: 3rem;
+    border-top: 1px solid var(--ls-elevation);
+    font-size: 0.9rem;
+  }
+  .socials, .links, .info {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .info {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    color: color-mix(in srgb, var(--ls-background-text) 80%, transparent);
+  }
+  a, button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    font: inherit;
+    text-decoration: none;
+    color: inherit;
+    border: 0;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+  }
+  a:is(:hover, :focus-visible), button:is(:hover, :focus-visible) {
+    color: var(--ls-primary);
+  }
+  i { font-size: 1.15rem; }
+  #offline { text-align: end; }
+  #offline p { margin: 0; }
+  @media (max-width: 58rem) {
+    footer {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 0;
+      margin-top: 2rem;
+    }
+    .info { font-size: 0.82rem; }
+  }
+  @media (max-width: 35rem) {
+    .socials { gap: 0.5rem; }
+    .socials a { width: 2.75rem; min-height: 2.75rem; }
+    .socials i { font-size: 1.35rem; }
+    .socials span { display: none; }
+    .info { flex-wrap: wrap; justify-content: center; gap: 0 0.85rem; }
+  }
 </style>
