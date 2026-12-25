@@ -215,7 +215,7 @@ const platforms = [
   });
 </script>
 <style lang="scss">
-  @use "@linwooddev/style/scss/main";
+  @use "@linwooddev/style/scss/vars";
   @media (max-width: 35rem) {
     article > h1 {
       font-size: clamp(1.65rem, 7.5vw, 2.25rem);
@@ -237,11 +237,11 @@ const platforms = [
     }
   }
   .dialog {
-    background-color: main.$color-background;
-    color: main.$color-background-text;
+    background-color: var(--ls-background);
+    color: var(--ls-background-text);
     &::backdrop {
       background: rgba(0, 0, 0, 0.5);
-      backdrop-filter: main.$elevation-filter;
+      backdrop-filter: vars.$elevation-filter;
     }
   }
 </style>

@@ -2,23 +2,20 @@
 import { Image } from "astro:assets";
 import { getProject } from "src/blog";
 import Link from "./Link.astro";
+import ProjectStatus from "./ProjectStatus.astro";
 export interface Props {
   project?: string;
 }
 
 const { project } = Astro.props;
 const current = project && (await getProject(project));
-const projectStatus = {
-  paused: { label: "Paused", icon: "ph-pause" },
-  wip: { label: "Work in progress", icon: "ph-hammer" },
-};
 ---
 
 {
   current && (
     <section
       class="card fill project-hero"
-      style={`--project-color: ${current.data.color ?? "var(--ls-primary)"}`}
+      style={`--ls-accent: ${current.data.color ?? "var(--ls-primary)"}`}
     >
       <div class="project-hero-layout row gap-md align-center">
         <Image
@@ -33,18 +30,7 @@ const projectStatus = {
             <a href={`/${current.id}`} class="btn p-none justify-start">
               <h2 class="m-none">{current.data.title}</h2>
             </a>
-            {current.data.status && (
-              <span
-                class="project-status"
-                title={projectStatus[current.data.status].label}
-                aria-label={projectStatus[current.data.status].label}
-              >
-                <i
-                  class={`ph-bold ${projectStatus[current.data.status].icon}`}
-                  aria-hidden="true"
-                />
-              </span>
-            )}
+            <ProjectStatus status={current.data.status} />
           </div>
           <p class="project-description m-none">
             {current.data.description}
@@ -88,7 +74,7 @@ const projectStatus = {
     padding: clamp(1rem, 4cqi, 2rem) clamp(1rem, 3cqi, 1.5rem);
     border-color: color-mix(
       in srgb,
-      var(--project-color),
+      var(--ls-accent),
       var(--ls-elevation) 58%
     );
     background: var(--ls-elevation);
@@ -100,7 +86,7 @@ const projectStatus = {
     position: absolute;
     inset: 0 0 auto;
     height: 0.3rem;
-    background: var(--project-color);
+    background: var(--ls-accent);
   }
 
   .project-hero-layout {
@@ -141,21 +127,8 @@ const projectStatus = {
     min-inline-size: min(100%, 7.5rem);
   }
 
-  .project-status {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-    width: 1.55rem;
-    height: 1.55rem;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--project-color), transparent 82%);
-    color: var(--ls-background-text-light);
-    font-size: 0.95rem;
-  }
-
   .project-hero .btn.secondary:hover {
-    background-color: var(--project-color);
+    background-color: var(--ls-accent);
   }
 
   @container (max-width: 34rem) {

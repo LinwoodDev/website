@@ -1,0 +1,17 @@
+---
+interface Props {
+  status?: "paused" | "wip";
+}
+
+const states = {
+  paused: { label: "Paused", icon: "ph-pause" },
+  wip: { label: "Work in progress", icon: "ph-hammer" },
+};
+const state = Astro.props.status && states[Astro.props.status];
+---
+
+{state && (
+  <span class="ls-status" role="img" title={state.label} aria-label={state.label}>
+    <i class={`ph-bold ${state.icon}`} aria-hidden="true" />
+  </span>
+)}

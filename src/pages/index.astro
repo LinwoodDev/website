@@ -3,54 +3,40 @@ import { Image } from "astro:assets";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 import { getProjects } from "../blog";
 import DefaultLayout from "../layouts/DefaultLayout.astro";
-import Link from "@components/Link.astro";
+import ProjectStatus from "@components/ProjectStatus.astro";
 import { getCollection } from "astro:content";
 import Table from "@components/Table.astro";
 import TableItem from "@components/TableItem.astro";
 
 const projects = await getProjects();
 const libraries = await getCollection("libraries");
-const projectStatus = {
-  paused: { label: "Paused", icon: "ph-pause" },
-  wip: { label: "Work in progress", icon: "ph-hammer" },
-};
 ---
 
 <DefaultLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
-  <section class="long-section">
-    <h1 class="title">{SITE_TITLE}</h1>
-    <p class="subtitle">Simple to use software for everyone</p>
+  <section class="ls-feature intro" aria-labelledby="intro-title">
+    <div class="ls-feature__copy">
+      <h1 class="title" id="intro-title">{SITE_TITLE}</h1>
+      <p class="subtitle">Simple to use software for everyone</p>
+    </div>
+    <div class="ls-feature__visual">
+      <Image src="/logos/logo.svg" alt="" width="200" height="200" />
+    </div>
   </section>
   <section class="long-section">
     <h2 class="section-title pb-md">Projects</h2>
-    <ul class="project-grid">
+    <ul class="ls-project-grid">
       {
-        projects.map((e) => (
+        projects.map(({ id, data }) => (
           <li>
-            <Link
-              variant="secondary"
-              href={`/${e.id}`}
-              look="card"
-              class="project-card h-full no-decoration"
-              style={`--project-color: ${e.data.color ?? "var(--ls-primary)"}`}
+            <a
+              class="ls-project-card no-decoration"
+              href={`/${id}`}
+              style={`--ls-accent: ${data.color ?? "var(--ls-primary)"}`}
             >
-                <Image
-                  src={`/logos/${e.data.logo ?? e.id}.svg`}
-                  alt=""
-                  width="100"
-                  height="100"
-                />
-              <span class="project-card-title">{e.data.title}</span>
-              {e.data.status && (
-                <span
-                  class="project-status"
-                  title={projectStatus[e.data.status].label}
-                  aria-label={projectStatus[e.data.status].label}
-                >
-                  <i class={`ph-bold ${projectStatus[e.data.status].icon}`} aria-hidden="true" />
-                </span>
-              )}
-            </Link>
+              <Image src={`/logos/${data.logo ?? id}.svg`} alt="" width="100" height="100" />
+              <strong>{data.title}</strong>
+              <ProjectStatus status={data.status} />
+            </a>
           </li>
         ))
       }
@@ -73,94 +59,29 @@ const projectStatus = {
 </DefaultLayout>
 
 <style>
-  .project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
-    gap: 1rem;
-    padding: 0;
+  .intro {
+    grid-template-columns: minmax(0, 1fr) clamp(6rem, 18vw, 13rem);
+    margin-block: 1.5rem 0;
+  }
+  .intro .title {
     margin: 0;
-    width: 100%;
-    list-style: none;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
   }
-
-  .project-card {
-    position: relative;
-    min-height: 10.5rem;
-    align-items: center;
-    justify-content: space-between;
-    overflow: hidden;
-    border-color: color-mix(in srgb, var(--project-color), var(--ls-elevation) 60%);
-    background: var(--ls-elevation);
+  .intro .subtitle {
+    font-size: clamp(1.25rem, 3vw, 2.25rem);
+    line-height: 1.35;
+    text-wrap: balance;
   }
-
-  .project-card::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 0.45rem;
-    background: var(--project-color);
+  .intro .ls-feature__visual img {
+    display: block;
+    border: 0;
+    box-shadow: none;
   }
-
-  .project-card:hover {
-    border-color: var(--project-color);
-    box-shadow: 0 0 10px color-mix(in srgb, var(--project-color), transparent 76%);
-  }
-
-  .project-card-title {
-    color: var(--ls-background-text-light);
-    font-weight: 700;
-    text-align: center;
-  }
-
-  .project-status {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.65rem;
-    height: 1.65rem;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--project-color), transparent 82%);
-    color: var(--ls-background-text-light);
-    font-size: 1rem;
-    pointer-events: none;
-  }
-
-  @media (max-width: 66rem) {
-    .project-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
   @media (max-width: 35rem) {
-    .long-section {
-      padding: 1.5rem 0;
-    }
-    .subtitle {
-      font-size: clamp(1.35rem, 6vw, 1.75rem);
-      line-height: 1.35;
-      text-wrap: balance;
-    }
-    .project-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
-    }
-    .project-card {
-      min-height: 8.5rem;
-      padding: 1.15rem 0.5rem 0.75rem;
-    }
-    .project-card :global(img) {
-      width: 4.75rem;
-    }
-    .project-status {
-      top: 0.6rem;
-      right: 0.4rem;
-      width: 1.35rem;
-      height: 1.35rem;
-      font-size: 0.8rem;
-    }
+    .long-section { padding: 1.5rem 0; }
+    .intro { grid-template-columns: 1fr; text-align: center; gap: 0.5rem; }
+    .intro .ls-feature__visual { order: -1; width: 5rem; justify-self: center; }
+    .intro .title { font-size: clamp(2.15rem, 10vw, 3rem); }
   }
 </style>

@@ -1,4 +1,5 @@
 import { defineConfig } from "astro/config";
+import { fileURLToPath } from "node:url";
 import mdx from "@astrojs/mdx";
 import { satteri } from "@astrojs/markdown-satteri";
 import sitemap from "@astrojs/sitemap";
@@ -29,6 +30,14 @@ const customHeadingIds = {
 // https://astro.build/config
 export default defineConfig({
   site: "https://www.linwood.dev",
+  // Opt in to the adjacent checkout while developing both projects locally.
+  vite: process.env.LINWOOD_STYLE_LOCAL === "1" ? {
+    resolve: {
+      alias: {
+        "@linwooddev/style": fileURLToPath(new URL("../style/packages/web", import.meta.url)).replaceAll("\\", "/"),
+      },
+    },
+  } : {},
   experimental: {
     incrementalBuild: true,
   },
