@@ -1,0 +1,129 @@
+---
+title: Butterfly Dreamy Duskywing (2.6.6-rc.0) released
+date: "2026-12-27"
+author: codedoctor
+tags: [butterfly]
+slug: "butterfly/2.6.6-rc.0"
+---
+
+**The first release candidate for Butterfly 2.6.6 is here!**
+
+How many scenes can you fit on a single page? In *Beyond the Lantern*, you can follow a trail of gold rings through 16 of them. Each time you zoom in, you'll find another drawing tucked inside the last one.
+
+You can try it yourself with the new **Infinite zoom** experiment. This release also adds keyboard shortcuts for labels, alphabetical sorting in Pages and a way to edit textures after drawing them.
+
+## Highlights
+
+* 🔍 Infinite zoom
+* 🖱️ Smooth navigation
+* ⌨️ Keyboard shortcuts for labels
+* 📄 Finding and duplicating pages
+* 🎨 Editing textures and moving areas
+* 📦 Imports and the web app
+* 🐛 Other fixes
+
+## Infinite zoom
+
+> [#1429](https://github.com/LinwoodDev/Butterfly/pull/1429)
+
+Open **Settings → Experiments** and enable **Infinite zoom**. Draw a small circle, point at its center and zoom in with **Ctrl + mouse wheel** until the circle fills your screen. Now draw another circle inside it.
+
+Your pen keeps the same width on screen, so you can keep adding smaller details without adjusting the stroke width each time. This also works with shapes and erasers. Zoom back out and you'll see just how small your second circle really is.
+
+You can also **zoom out** until that first circle looks like a dot, then draw a whole landscape around it. Butterfly normally lets you zoom from 0.1× to 10×. With **Infinite zoom** enabled, you can zoom all the way out to **10⁻⁸×** or in to **10¹²×**.
+
+At high magnification, drawing gets less precise the farther you are from the origin of the canvas. Photos also keep their original resolution, so you may start to see individual pixels.
+
+You can read more about *Beyond the Lantern* in the [demo section of the pull request](https://github.com/LinwoodDev/Butterfly/pull/1429#demo). The editable Butterfly drawing was created with AI-generated Dart code.
+
+I'd love to see a hand-drawn Infinite zoom demo, too! If you make one in Butterfly, please share it with the community.
+
+## Smooth navigation
+
+> [#1426](https://github.com/LinwoodDev/Butterfly/issues/1426)
+
+Back in [Butterfly 2.1.0-beta.3](/butterfly/2.1.0-beta.3#smooth-navigation), I introduced **Smooth navigation** to let the canvas glide a little after you lift your finger. You can now try it with your mouse wheel too.
+
+Enable **Smooth navigation** under **Settings → Experiments**. Scroll as usual to move vertically, hold **Shift** to move horizontally or hold **Ctrl** to zoom in and out around your pointer.
+
+As soon as you start drawing, the canvas stops moving. Panning with the Hand tool also no longer opens the zoom panel.
+
+## Keyboard shortcuts for labels
+
+> [#1410](https://github.com/LinwoodDev/Butterfly/issues/1410) · [#1417](https://github.com/LinwoodDev/Butterfly/pull/1417)
+
+While editing a label, select a word and press **Ctrl+B** to make it bold or **Ctrl+I** to make it italic. You can also press the shortcut before you start typing.
+
+Both rich text and Markdown support strikethrough with **Ctrl+Shift+X**. In rich text, you can underline text with **Ctrl+U** and center a paragraph with **Ctrl+E**. Markdown also has a shortcut for inline code.
+
+To make room for these shortcuts, two defaults have changed.
+
+* **Ctrl+Shift+B** opens the Background dialog.
+* **Ctrl+Shift+S** exports the file.
+
+You can customize the label shortcuts under **Settings → Inputs → Keyboard → Label**. Your existing custom shortcuts take priority if they conflict with a new default.
+
+## Finding and duplicating pages
+
+> [#1421](https://github.com/LinwoodDev/Butterfly/issues/1421)
+
+Open **Pages** in the navigator and toggle **Sort by name** to browse your pages alphabetically. This leaves the document order intact. Turn sorting off again to rearrange pages by hand.
+
+Page ranges follow the numbers shown next to the pages, even in alphabetical order. If you enter an invalid range, Butterfly disables deletion until you correct it.
+
+New pages now appear at the end even after you've moved or deleted other pages. Duplicating a page keeps your latest edits and puts the copy in the same folder as the original.
+
+## Editing textures and moving areas
+
+> [#1423](https://github.com/LinwoodDev/Butterfly/issues/1423) · [#1431](https://github.com/LinwoodDev/Butterfly/issues/1431)
+
+Already drawn a grid with the Texture tool and decided you'd prefer lines? Select the texture and choose another pattern or edit its properties directly. You can also switch between rectangles, circles and triangles without losing your fill paint.
+
+With the **Area tool**, drag inside an area to move it together with its contents. To draw a smaller area inside it, **hold Ctrl while dragging**. On a touchscreen, **long-press and drag**.
+
+## Imports and the web app
+
+Butterfly now asks for a password when you import notes from an encrypted ZIP archive. If you mistype it, you can try again without restarting the import.
+
+In the web app, OneNote imports work again, even offline. Imported PDF pages no longer show black thumbnails or export previews, and switching to a PDF page no longer causes a gray flash.
+
+A small reminder for web users. **Save local notes manually.** Saving can briefly interrupt editing in the browser, so the web settings now explain why autosave is off.
+
+## Other fixes
+
+Moving a selection with [Bring moved elements to front](https://github.com/LinwoodDev/Butterfly/issues/1424) enabled could leave elements behind or make them disappear. This has been fixed. Fast eraser strokes also cover the gaps between pointer positions, and the Stamp tool now places the stamp you just selected.
+
+This release also includes translation updates across **33 locales** for Butterfly, the documentation and the store listings.
+
+If you run into any problems while testing this release candidate, please [report them on GitHub](https://github.com/LinwoodDev/Butterfly/issues).
+
+## Full changelog
+
+* Add configurable keyboard shortcuts for label formatting and alignment ([#1410](https://github.com/LinwoodDev/Butterfly/issues/1410))
+* Add support for importing notes from password-protected ZIP archives
+* Add support for editing textures after drawing them ([#1423](https://github.com/LinwoodDev/Butterfly/issues/1423))
+* Add alphabetical sorting to Pages ([#1421](https://github.com/LinwoodDev/Butterfly/issues/1421))
+* Add an Infinite Zoom experiment for drawing at very small and large scales ([#1429](https://github.com/LinwoodDev/Butterfly/pull/1429))
+* Keep strokes sharp and drawing tools at a consistent size on screen with Infinite Zoom
+* Animate mouse wheel scrolling, Shift+wheel horizontal scrolling and Ctrl+wheel zooming with Smooth Navigation ([#1429](https://github.com/LinwoodDev/Butterfly/pull/1429))
+* Major translation updates across 33 locales for the app, documentation and store listings
+* Fix new pages appearing in the middle after deleting or moving pages ([#1421](https://github.com/LinwoodDev/Butterfly/issues/1421))
+* Fix embeds ignoring messages from cross-origin parents in Firefox
+* Restore embed messaging for sandboxed panels such as Joplin
+* Fix the stamp tool placing the previous stamp after selecting a new one
+* Drag inside an area to move it and its contents. To draw a nested area, hold Ctrl while dragging or long-press and drag on a touchscreen.
+* Fix moved elements staying in place or disappearing when “Bring moved elements to front” is enabled ([#1424](https://github.com/LinwoodDev/Butterfly/issues/1424))
+* Fix the zoom panel appearing when panning with the hand tool and smooth navigation enabled ([#1426](https://github.com/LinwoodDev/Butterfly/issues/1426))
+* Prevent saving to an unintended folder when opening a link to a missing note
+* Fix OneNote imports in the web app, including while offline
+* Fix black page thumbnails and export previews for imported PDFs on the web
+* Prevent a gray flash when switching to an imported PDF page
+* Return an error for invalid PNG and SVG render sizes in embeds
+* Match page ranges to displayed page numbers and prevent deletion with an invalid range
+* Keep recent edits and the original folder when duplicating pages
+* Keep background labels inside their cards on narrow screens
+* Explain in web settings that local notes must be saved manually
+* Find tools by combined terms such as Horizontal Spacer
+* Fix fast eraser strokes leaving fragments between pointer positions
+* Keep strokes visible when navigating during page loading or after showing a hidden layer
+* Keep fill paint when switching between rectangles, circles and triangles ([#1431](https://github.com/LinwoodDev/Butterfly/issues/1431))
