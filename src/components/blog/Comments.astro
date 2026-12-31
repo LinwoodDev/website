@@ -41,6 +41,8 @@ const term = Astro.url.pathname.replace(/^\/+|\/+$/g, "") + "/";
     const { term, number } = discussion.dataset;
     if (!term) return;
     const article = url.origin + "/" + term;
+    const commentTheme = () =>
+      getComputedStyle(document.documentElement).colorScheme === "light" ? "light" : "transparent_dark";
     const widget = new URL("https://giscus.app/en/widget");
     widget.search = new URLSearchParams({
       origin: article + "#comments",
@@ -53,14 +55,22 @@ const term = Astro.url.pathname.replace(/^\/+|\/+$/g, "") + "/";
       reactionsEnabled: "1",
       emitMetadata: "0",
       inputPosition: "top",
-      theme: "transparent_dark",
+      theme: commentTheme(),
     }).toString();
 
     // Load only the widget, so removing the frame also stops all third-party code.
     const frame = document.createElement("iframe");
     frame.title = "GitHub discussion";
     frame.referrerPolicy = "no-referrer";
+    const systemTheme = matchMedia("(prefers-color-scheme: light)");
+    const updateTheme = () => {
+      const theme = commentTheme();
+      widget.searchParams.set("theme", theme);
+      frame.contentWindow?.postMessage({ giscus: { setConfig: { theme } } }, widget.origin);
+    };
     const closeComments = () => {
+      systemTheme.removeEventListener("change", updateTheme);
+      document.removeEventListener("themechange", updateTheme);
       frame.remove();
       frame.removeAttribute("src");
       session = null;
@@ -82,6 +92,9 @@ const term = Astro.url.pathname.replace(/^\/+|\/+$/g, "") + "/";
     controls.hidden = false;
     button.onclick = () => {
       if (frame.isConnected) return closeComments();
+      updateTheme();
+      systemTheme.addEventListener("change", updateTheme);
+      document.addEventListener("themechange", updateTheme);
       if (session) widget.searchParams.set("session", session);
       window.addEventListener("message", onMessage);
       frame.src = widget.href;

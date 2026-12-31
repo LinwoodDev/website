@@ -24,6 +24,14 @@ const socials = [
   </div>
   <div class="ls-footer__meta">
     <span>&copy; {new Date().getFullYear()} Linwood</span>
+    <label hidden id="theme-control">
+      <i class="ph-bold ph-palette" aria-hidden="true"></i>
+      <select aria-label={german ? "Farbschema" : "Color scheme"}>
+        <option value="system">System</option>
+        <option value="light">{german ? "Hell" : "Light"}</option>
+        <option value="dark">{german ? "Dunkel" : "Dark"}</option>
+      </select>
+    </label>
     <div id="offline" hidden>
       <button type="button" disabled>
         <i class="ph-bold ph-download-simple" aria-hidden="true"></i>
@@ -34,7 +42,51 @@ const socials = [
   </div>
 </footer>
 
+<script>
+  document.addEventListener("astro:before-swap", (event) => {
+    const theme = document.documentElement.dataset.theme;
+    if (theme) event.newDocument.documentElement.dataset.theme = theme;
+  });
+
+  document.addEventListener("astro:page-load", () => {
+    const control = document.getElementById("theme-control");
+    const select = control?.querySelector("select");
+    if (!control || !select) return;
+    control.hidden = false;
+    select.value = document.documentElement.dataset.theme ?? "system";
+    select.onchange = () => {
+      const theme = select.value;
+      if (theme === "system") delete document.documentElement.dataset.theme;
+      else document.documentElement.dataset.theme = theme;
+      document.dispatchEvent(new Event("themechange"));
+      try {
+        if (theme === "system") localStorage.removeItem("linwood-theme");
+        else localStorage.setItem("linwood-theme", theme);
+      } catch {
+        // Keep the selection for this page even without persistent storage.
+      }
+    };
+  });
+</script>
+
 <style>
+  #theme-control {
+    position: relative;
+    flex: none;
+  }
+  #theme-control i {
+    position: absolute;
+    top: 50%;
+    left: 0.75rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  #theme-control select {
+    width: auto;
+    margin: 0.375rem;
+    padding-inline-start: 1.75rem;
+    cursor: pointer;
+  }
   i { font-size: 1.15rem; }
   #offline { text-align: end; }
   #offline p { margin: 0; }
