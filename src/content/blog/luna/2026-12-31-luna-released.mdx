@@ -1,0 +1,62 @@
+---
+title: Linwood Luna 0.1 released!
+description: "Happy New Year! Meet Luna, the open-source tool behind the upcoming Linwood Library for Butterfly and Setonix packs."
+date: "2026-12-31"
+author: codedoctor
+tags: [luna]
+slug: "luna/0.1"
+---
+
+Happy New Year's Eve! 🎆
+
+Exactly a year ago, I [released Swamp](/swamp/0.1/) so you could play together in Setonix and draw together in Butterfly. This year I want to make it easier to share what you create.
+
+**[Linwood Luna 0.1 is here!](https://github.com/LinwoodDev/Luna/releases/tag/v0.1.0)** 🌙
+
+Luna will power the official **Linwood Library**, where **Butterfly** and **Setonix** will each have their own collection of packs. I'm planning to launch the Library in the near future. Stay tuned! 👀
+
+Does releasing a new project on New Year's Eve two years in a row make it a tradition? 😉
+
+## What will you find in the Linwood Library?
+
+When I [released Butterfly 2.5 in April](/butterfly/2.5/#share-your-packs-with-the-community), I asked you to share your Butterfly packs. I'd like to make it just as easy to find them again a few months later, even if all you remember is what they looked like.
+
+Here are two things I'd love to see in the Library.
+
+* **Butterfly** 🦋 If you're starting a journal in 2027, you might look for a [Butterfly pack](https://butterfly.linwood.dev/docs/v2/pack/) with little weather stamps. Pick a sun, a cloud or a snowflake to mark the day in your notes.
+* **Setonix** 🎲 If you're planning a game night, you might browse decks of cards and take a closer look at the illustrations before choosing a [Setonix pack](https://www.setonix.world/docs/v1/packs/editor/) for your table.
+
+Each app has its own pack format. Butterfly packs work only in Butterfly, and Setonix packs work only in Setonix. Eventually, I'd like you to be able to browse and download packs directly from within the app you're using.
+
+## What can you do with Luna today?
+
+You can already use Luna to publish a collection of your own. It can be as small as a few color palettes or as big as a community project with several authors and separate collections for different apps.
+
+![The Luna demo shows separate Butterfly and Setonix collections above six examples of artwork, palettes and printable paper.](./_images/luna-0.1-demo.png)
+
+*The [Luna demo](https://demo.luna.linwood.dev/) uses AI-generated SVG examples. The official Linwood Library is still in the works.*
+
+Each download gets its own page with previews, an author and a version history. If you change the artwork later, people can compare the new design with the original and still download the version they prefer.
+
+You describe your files in TOML. Luna uses those descriptions to build both the website and a [JSON index](https://luna.linwood.dev/docs/v1/api/) that apps can read. The index tells an app which format each pack uses, so it can show just the packs made for it.
+
+## Give it a try
+
+[Download Luna](https://luna.linwood.dev/downloads/) for Windows, macOS or Linux. The starter comes with a working example.
+
+```sh
+luna_cli init --path my-project --name "My project"
+cd my-project
+luna_cli check
+luna_cli preview
+```
+
+Open [the local preview](http://127.0.0.1:8000/) and look for **Hello, Luna!** The [getting started guide](https://luna.linwood.dev/docs/v1/getting-started/) shows you how to add your own files and publish your site on GitHub Pages or another static host.
+
+## What would you like to see in 2027?
+
+Is there a pack you've always wanted for Butterfly or Setonix? Let me know in the comments! If you've already made one, I'd love to see a screenshot on [Matrix](https://go.linwood.dev/matrix) or [Discord](https://go.linwood.dev/discord). You can also [share your Butterfly packs on GitHub](https://github.com/LinwoodDev/Butterfly/discussions/1061).
+
+Thank you to everyone who tested a build, translated an app, reported a bug or helped someone in the community this year. And whether you're spending tonight around a game board with friends or filling the first page of a new notebook, I wish you and your loved ones a wonderful 2027.
+
+**Happy New Year!** 🥂

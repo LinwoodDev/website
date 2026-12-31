@@ -1,10 +1,9 @@
 {
   "title": "Luna",
   "source": "https://github.com/LinwoodDev/Luna",
-  "description": "WIP: Library for Universal Networking Assets",
+  "description": "Turn a folder of assets into a searchable website and a JSON index for apps.",
   "website": "https://luna.linwood.dev",
   "logo": "luna",
   "color": "#D9C38B",
-  "status": "wip",
   "order": 5
 }
