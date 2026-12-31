@@ -1,34 +1,4 @@
-@use "sass:meta";
 @use "@linwooddev/style/scss/main";
-
-// Keep the published 0.5.0 package working until it ships the theme mixin.
-@mixin light-theme {
-  color-scheme: light;
-  --ls-primary: #096b30;
-  --ls-primary-text: #fff;
-  --ls-primary-text-highlight: #fff;
-  --ls-primary-light: #075727;
-  --ls-elevation: rgba(24, 40, 32, 0.08);
-  --ls-background: #f8faf9;
-  --ls-background-text: #29332e;
-  --ls-background-text-light: #121b16;
-}
-
-@if not meta.mixin-exists("light-theme", "main") {
-  :root {
-    color-scheme: dark;
-  }
-
-  :root:where([data-theme="light"]) {
-    @include light-theme;
-  }
-
-  @media (prefers-color-scheme: light) {
-    :root:where(:not([data-theme="dark"], [data-theme="light"])) {
-      @include light-theme;
-    }
-  }
-}
 
 @font-face {
   font-family: "Inter";

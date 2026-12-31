@@ -198,8 +198,8 @@ importers:
         specifier: 3.7.8
         version: 3.7.8
       '@linwooddev/style':
-        specifier: ^0.5.0
-        version: 0.5.0
+        specifier: ^0.6.0
+        version: 0.6.0
       '@phosphor-icons/web':
         specifier: ^2.1.2
         version: 2.1.2
@@ -634,8 +634,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@linwooddev/style@0.5.0':
-    resolution: {integrity: sha512-EIMMM7WeEmksOrOioB8onW718BNNViJF0AYZq8h9JbO/ql5gDYPNbHdLWAWrrCK4W/vweJ600JDp5mXSsl8LQg==}
+  '@linwooddev/style@0.6.0':
+    resolution: {integrity: sha512-oybnQF5KzquyxG2rS8I9SFlFbzRf/WB0MHikM9imNdZfCkdxZ3NkmD18hiVAB2y5UzX13u7ykrV+uJQsgRmNgg==}
 
   '@napi-rs/wasm-runtime@1.3.1':
     resolution: {integrity: sha512-HwDMQm8QfcE7bkg1ufyYB6N+cQ6weleHcU7WDwqviUmO5NLdxQCVd+TSXuLuor5moiGiH74mYsJUNhyI21wjzQ==}
@@ -2271,7 +2271,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@linwooddev/style@0.5.0': {}
+  '@linwooddev/style@0.6.0': {}
 
   '@napi-rs/wasm-runtime@1.3.1(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)':
     dependencies:
